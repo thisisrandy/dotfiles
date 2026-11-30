@@ -58,9 +58,10 @@ def round_q(seconds):
 def fetch_entries(start_date, end_date):
     user, _ = get("/user")
     tz = ZoneInfo(user["settings"]["timeZone"])
-    # Inclusive local-date range -> UTC instants.
-    lo = datetime.combine(start_date, datetime.min.time(), tz).astimezone(timezone.utc)
-    hi = datetime.combine(end_date + timedelta(days=1), datetime.min.time(), tz).astimezone(timezone.utc)
+    # The API ignores the "Z" and reads start/end as wall-clock time in the
+    # user's profile time zone, so send local midnights, not UTC instants.
+    lo = datetime.combine(start_date, datetime.min.time())
+    hi = datetime.combine(end_date + timedelta(days=1), datetime.min.time())
     fmt = "%Y-%m-%dT%H:%M:%SZ"
     entries, page = [], 1
     while True:
@@ -122,7 +123,8 @@ def main():
         die("END is before START")
 
     entries, tz = fetch_entries(start, end)
-    days = aggregate(entries, tz)
+    # Belt and braces: never report a day outside the requested range.
+    days = {d: t for d, t in aggregate(entries, tz).items() if start <= d <= end}
 
     # Steps 1-3, per day. rows[date] = [[task, rounded_seconds], ...]
     rows, day_err = {}, {}
