@@ -11,6 +11,7 @@ export PATH=~/go/bin:$PATH
 export PATH=/usr/local/go/bin:$PATH
 export PATH="$HOME/.poetry/bin:$PATH"
 export PATH=~/.luarocks/bin:$PATH
+export PATH="/home/randy/.flutter/flutter/bin:$PATH"
 # This one is actually repeated in .zshrc, which is fine since it's guarded
 FZF_PATH=$HOME/.local/share/nvim/lazy/fzf
 if [[ ! "$PATH" == *$FZF_PATH/bin* ]]; then
