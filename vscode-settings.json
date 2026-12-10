@@ -359,4 +359,11 @@
     "searchAndCompare": false,
     "launchpad": true,
   },
+  "telemetry.telemetryLevel": "all",
+  "memory-inspector.debugTypes": [
+    "stgdbtarget",
+    "stlinkgdbtarget",
+    "jlinkgdbtarget",
+  ],
+  "dart.flutterSdkPath": "/home/randy/.flutter/flutter",
 }
