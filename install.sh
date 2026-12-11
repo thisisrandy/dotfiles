@@ -244,7 +244,7 @@ step_apt_base() {
         jq tmux datamash nmap bvi httpie ripgrep
         tree perl-doc fortunes
         cowsay at ranger sshfs
-        figlet whois default-jre moreutils dict lshw
+        figlet whois default-jre moreutils lshw
         ssh shfmt translate-shell
         7zip bzip3 unzip xz-utils gpg "$fuse"
         clangd doxygen imagemagick pass fd-find btop
@@ -263,6 +263,17 @@ step_apt_base() {
     # kernel-specific perf tools. Not installable in a container
     [ -f /.dockerenv ] || pkgs+=(linux-tools-common linux-tools-generic)
     apt_install "${pkgs[@]}"
+}
+
+step dict core "dictd (local dictionary server) and dictionaries"
+step_dict() {
+    # the dict client (and /etc/dictd/dict.conf) lists localhost first, so
+    # lookups are answered locally instead of waiting on dict.org. dictd is
+    # socket-activated (dictd.socket holds port 2628), so don't try to run
+    # dictd by hand or start dictd.service; the package enables the socket.
+    # There's no moby thesaurus package in Debian or Ubuntu; dict-wn covers
+    # synonyms
+    apt_install dict dictd dict-gcide dict-wn dict-devil
 }
 
 step apt_desktop desktop "GUI/desktop apt packages"
